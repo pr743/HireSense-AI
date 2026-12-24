@@ -1,0 +1,2856 @@
+openapi: 3.0.3
+info:
+  title: HireSense AI API
+  version: 1.0.0
+  description: AI Resume Analyzer and Recruitment Platform API
+paths:
+  /api/accounts/login/:
+    post:
+      operationId: accounts_login_create
+      tags:
+      - accounts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LoginRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LoginRequestRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+          description: ''
+  /api/accounts/logout/:
+    post:
+      operationId: accounts_logout_create
+      tags:
+      - accounts
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LogoutResponse'
+          description: ''
+  /api/accounts/profile/:
+    get:
+      operationId: accounts_profile_retrieve
+      tags:
+      - accounts
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+          description: ''
+    put:
+      operationId: accounts_profile_update
+      tags:
+      - accounts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserProfileRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UserProfileRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UserProfileRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+          description: ''
+    patch:
+      operationId: accounts_profile_partial_update
+      tags:
+      - accounts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedUserProfileRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedUserProfileRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedUserProfileRequest'
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserProfile'
+          description: ''
+  /api/accounts/register/:
+    post:
+      operationId: accounts_register_create
+      tags:
+      - accounts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserRegistrationRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UserRegistrationRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UserRegistrationRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserRegistration'
+          description: ''
+  /api/analysis/:
+    get:
+      operationId: analysis_list
+      tags:
+      - analysis
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ResumeAnalysis'
+          description: ''
+    post:
+      operationId: analysis_create
+      tags:
+      - analysis
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResumeAnalysisRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ResumeAnalysisRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ResumeAnalysisRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResumeAnalysis'
+          description: ''
+  /api/analysis/{id}/:
+    get:
+      operationId: analysis_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - analysis
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResumeAnalysis'
+          description: ''
+  /api/applications/:
+    post:
+      operationId: applications_create
+      description: Submit a job application as a candidate.
+      tags:
+      - applications
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JobApplicationCreateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/JobApplicationCreateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/JobApplicationCreateRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JobApplication'
+          description: ''
+  /api/applications/{application_id}/:
+    get:
+      operationId: applications_retrieve
+      description: Retrieve an application owned by the candidate.
+      parameters:
+      - in: path
+        name: application_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - applications
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JobApplication'
+          description: ''
+  /api/applications/{application_id}/withdraw/:
+    patch:
+      operationId: applications_withdraw_partial_update
+      description: Withdraw an application belonging to the candidate.
+      parameters:
+      - in: path
+        name: application_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - applications
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JobApplication'
+          description: ''
+  /api/applications/my-applications/:
+    get:
+      operationId: applications_my_applications_list
+      description: List applications belonging to the authenticated candidate.
+      tags:
+      - applications
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/JobApplication'
+          description: ''
+  /api/applications/recruiter/:
+    get:
+      operationId: applications_recruiter_list
+      description: List applications for jobs owned by the authenticated recruiter.
+      tags:
+      - applications
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/JobApplication'
+          description: ''
+  /api/applications/recruiter/{application_id}/status/:
+    patch:
+      operationId: applications_recruiter_status_partial_update
+      description: Update the status of an application for a recruiter's own job.
+      parameters:
+      - in: path
+        name: application_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - applications
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedApplicationStatusUpdateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedApplicationStatusUpdateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedApplicationStatusUpdateRequest'
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JobApplication'
+          description: ''
+  /api/audit/:
+    get:
+      operationId: audit_list
+      tags:
+      - audit
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AuditLog'
+          description: ''
+  /api/candidates/education/:
+    get:
+      operationId: candidates_education_list
+      tags:
+      - candidates
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Education'
+          description: ''
+    post:
+      operationId: candidates_education_create
+      tags:
+      - candidates
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EducationRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/EducationRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/EducationRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Education'
+          description: ''
+  /api/candidates/experience/:
+    get:
+      operationId: candidates_experience_list
+      tags:
+      - candidates
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Experience'
+          description: ''
+    post:
+      operationId: candidates_experience_create
+      tags:
+      - candidates
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExperienceRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ExperienceRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ExperienceRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Experience'
+          description: ''
+  /api/candidates/profile/:
+    get:
+      operationId: candidates_profile_retrieve
+      tags:
+      - candidates
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CandidateProfile'
+          description: ''
+    put:
+      operationId: candidates_profile_update
+      tags:
+      - candidates
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CandidateProfileRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CandidateProfileRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CandidateProfileRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CandidateProfile'
+          description: ''
+    patch:
+      operationId: candidates_profile_partial_update
+      tags:
+      - candidates
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCandidateProfileRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCandidateProfileRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCandidateProfileRequest'
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CandidateProfile'
+          description: ''
+  /api/candidates/skills/:
+    get:
+      operationId: candidates_skills_list
+      tags:
+      - candidates
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CandidateSkill'
+          description: ''
+    post:
+      operationId: candidates_skills_create
+      tags:
+      - candidates
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CandidateSkillRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CandidateSkillRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CandidateSkillRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CandidateSkill'
+          description: ''
+  /api/jobs/:
+    get:
+      operationId: jobs_list
+      tags:
+      - jobs
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Job'
+          description: ''
+    post:
+      operationId: jobs_create
+      tags:
+      - jobs
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JobRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/JobRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/JobRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+          description: ''
+  /api/jobs/{id}/:
+    get:
+      operationId: jobs_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - jobs
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+          description: ''
+    put:
+      operationId: jobs_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - jobs
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JobRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/JobRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/JobRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+          description: ''
+    patch:
+      operationId: jobs_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - jobs
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedJobRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedJobRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedJobRequest'
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+          description: ''
+    delete:
+      operationId: jobs_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - jobs
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/matching/generate/:
+    post:
+      operationId: matching_generate_create
+      description: Generate a job match using the candidate's latest active, processed
+        resume and a published job.
+      tags:
+      - matching
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JobMatchRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/JobMatchRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/JobMatchRequestRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JobMatch'
+          description: ''
+        '400':
+          description: No response body
+        '403':
+          description: No response body
+        '404':
+          description: No response body
+        '500':
+          description: No response body
+  /api/matching/my-matches/:
+    get:
+      operationId: matching_my_matches_list
+      description: Retrieve all job matches belonging to the authenticated candidate.
+      tags:
+      - matching
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/JobMatch'
+          description: ''
+  /api/notifications/:
+    get:
+      operationId: notifications_list
+      tags:
+      - notifications
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Notification'
+          description: ''
+  /api/notifications/{notification_id}/mark-read/:
+    patch:
+      operationId: notifications_mark_read_partial_update
+      description: Mark one of your notifications as read.
+      parameters:
+      - in: path
+        name: notification_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - notifications
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Notification'
+          description: ''
+  /api/notifications/admin/:
+    get:
+      operationId: notifications_admin_list
+      tags:
+      - notifications
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AdminNotification'
+          description: ''
+  /api/notifications/admin/broadcast/:
+    post:
+      operationId: notifications_admin_broadcast_create
+      description: Broadcast a system notification to users by role.
+      tags:
+      - notifications
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminBroadcastNotificationRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminBroadcastResponse'
+          description: ''
+  /api/notifications/admin/send/:
+    post:
+      operationId: notifications_admin_send_create
+      description: Send a system notification to one user.
+      tags:
+      - notifications
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminSendNotificationRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminSendResponse'
+          description: ''
+  /api/notifications/mark-all-read/:
+    patch:
+      operationId: notifications_mark_all_read_partial_update
+      description: Mark all your notifications as read.
+      tags:
+      - notifications
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MarkAllReadResponse'
+          description: ''
+  /api/recruiters/profile/:
+    get:
+      operationId: recruiters_profile_retrieve
+      tags:
+      - recruiters
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RecruiterProfile'
+          description: ''
+    put:
+      operationId: recruiters_profile_update
+      tags:
+      - recruiters
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RecruiterProfileRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RecruiterProfileRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RecruiterProfileRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RecruiterProfile'
+          description: ''
+    patch:
+      operationId: recruiters_profile_partial_update
+      tags:
+      - recruiters
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedRecruiterProfileRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedRecruiterProfileRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedRecruiterProfileRequest'
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RecruiterProfile'
+          description: ''
+  /api/resumes/:
+    get:
+      operationId: resumes_list
+      tags:
+      - resumes
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Resume'
+          description: ''
+    post:
+      operationId: resumes_create
+      tags:
+      - resumes
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ResumeRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ResumeRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Resume'
+          description: ''
+  /api/resumes/{id}/:
+    get:
+      operationId: resumes_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - resumes
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Resume'
+          description: ''
+    delete:
+      operationId: resumes_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - resumes
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/schema/:
+    get:
+      operationId: schema_retrieve
+      description: |-
+        OpenApi3 schema for this API. Format can be selected via content negotiation.
+
+        - YAML: application/vnd.oai.openapi
+        - JSON: application/vnd.oai.openapi+json
+      parameters:
+      - in: query
+        name: format
+        schema:
+          type: string
+          enum:
+          - json
+          - yaml
+      - in: query
+        name: lang
+        schema:
+          type: string
+          enum:
+          - af
+          - ar
+          - ar-dz
+          - ast
+          - az
+          - be
+          - bg
+          - bn
+          - br
+          - bs
+          - ca
+          - ckb
+          - cs
+          - cy
+          - da
+          - de
+          - dsb
+          - el
+          - en
+          - en-au
+          - en-gb
+          - eo
+          - es
+          - es-ar
+          - es-co
+          - es-mx
+          - es-ni
+          - es-ve
+          - et
+          - eu
+          - fa
+          - fi
+          - fr
+          - fy
+          - ga
+          - gd
+          - gl
+          - he
+          - hi
+          - hr
+          - hsb
+          - ht
+          - hu
+          - hy
+          - ia
+          - id
+          - ig
+          - io
+          - is
+          - it
+          - ja
+          - ka
+          - kab
+          - kk
+          - km
+          - kn
+          - ko
+          - ky
+          - lb
+          - lt
+          - lv
+          - mk
+          - ml
+          - mn
+          - mr
+          - ms
+          - my
+          - nb
+          - ne
+          - nl
+          - nn
+          - os
+          - pa
+          - pl
+          - pt
+          - pt-br
+          - ro
+          - ru
+          - sk
+          - sl
+          - sq
+          - sr
+          - sr-latn
+          - sv
+          - sw
+          - ta
+          - te
+          - tg
+          - th
+          - tk
+          - tr
+          - tt
+          - udm
+          - ug
+          - uk
+          - ur
+          - uz
+          - vi
+          - zh-hans
+          - zh-hant
+      tags:
+      - schema
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/vnd.oai.openapi:
+              schema:
+                type: object
+                additionalProperties: {}
+            application/yaml:
+              schema:
+                type: object
+                additionalProperties: {}
+            application/vnd.oai.openapi+json:
+              schema:
+                type: object
+                additionalProperties: {}
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/skill-assessments/{assessment_id}/result/:
+    get:
+      operationId: skill_assessments_result_retrieve
+      parameters:
+      - in: path
+        name: assessment_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - skill-assessments
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssessmentResult'
+          description: ''
+        '400':
+          description: No response body
+        '403':
+          description: No response body
+        '404':
+          description: No response body
+  /api/skill-assessments/{assessment_id}/start/:
+    get:
+      operationId: skill_assessments_start_retrieve
+      parameters:
+      - in: path
+        name: assessment_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - skill-assessments
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SkillAssessment'
+          description: ''
+        '400':
+          description: No response body
+        '403':
+          description: No response body
+        '404':
+          description: No response body
+  /api/skill-assessments/{assessment_id}/submit-answer/:
+    post:
+      operationId: skill_assessments_submit_answer_create
+      parameters:
+      - in: path
+        name: assessment_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - skill-assessments
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubmitAssessmentAnswerRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SubmitAssessmentAnswerRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SubmitAssessmentAnswerRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+        '400':
+          description: No response body
+        '403':
+          description: No response body
+        '404':
+          description: No response body
+  /api/skill-assessments/create/:
+    post:
+      operationId: skill_assessments_create_create
+      tags:
+      - skill-assessments
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSkillAssessmentRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CreateSkillAssessmentRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CreateSkillAssessmentRequest'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SkillAssessment'
+          description: ''
+        '400':
+          description: No response body
+        '403':
+          description: No response body
+        '404':
+          description: No response body
+        '503':
+          description: No response body
+  /api/skill-assessments/my-assessments/:
+    get:
+      operationId: skill_assessments_my_assessments_retrieve
+      tags:
+      - skill-assessments
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+        '403':
+          description: No response body
+  /api/skill-assessments/recruiter/application/{application_id}/:
+    get:
+      operationId: skill_assessments_recruiter_application_retrieve
+      parameters:
+      - in: path
+        name: application_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - skill-assessments
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+components:
+  schemas:
+    ActionEnum:
+      enum:
+      - CREATE
+      - UPDATE
+      - DELETE
+      - LOGIN
+      - LOGOUT
+      - OTHER
+      type: string
+      description: |-
+        * `CREATE` - Create
+        * `UPDATE` - Update
+        * `DELETE` - Delete
+        * `LOGIN` - Login
+        * `LOGOUT` - Logout
+        * `OTHER` - Other
+    AdminBroadcastNotificationRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        message:
+          type: string
+          minLength: 1
+        recipient_role:
+          $ref: '#/components/schemas/RecipientRoleEnum'
+      required:
+      - message
+      - recipient_role
+      - title
+    AdminBroadcastResponse:
+      type: object
+      properties:
+        message:
+          type: string
+        recipient_role:
+          type: string
+        sent_count:
+          type: integer
+      required:
+      - message
+      - recipient_role
+      - sent_count
+    AdminNotification:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        recipient_id:
+          type: integer
+          readOnly: true
+        recipient_username:
+          type: string
+          readOnly: true
+        recipient_email:
+          type: string
+          format: email
+          readOnly: true
+        recipient_role:
+          type: string
+          readOnly: true
+        title:
+          type: string
+          maxLength: 200
+        message:
+          type: string
+        notification_type:
+          $ref: '#/components/schemas/NotificationTypeEnum'
+        is_read:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - message
+      - recipient_email
+      - recipient_id
+      - recipient_role
+      - recipient_username
+      - title
+    AdminSendNotificationRequest:
+      type: object
+      properties:
+        recipient_id:
+          type: integer
+          minimum: 1
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        message:
+          type: string
+          minLength: 1
+      required:
+      - message
+      - recipient_id
+      - title
+    AdminSendResponse:
+      type: object
+      properties:
+        message:
+          type: string
+        notification:
+          $ref: '#/components/schemas/AdminNotification'
+      required:
+      - message
+      - notification
+    ApplicationStatusUpdateStatusEnum:
+      enum:
+      - UNDER_REVIEW
+      - SHORTLISTED
+      - INTERVIEW
+      - SELECTED
+      - REJECTED
+      type: string
+      description: |-
+        * `UNDER_REVIEW` - Under Review
+        * `SHORTLISTED` - Shortlisted
+        * `INTERVIEW` - Interview
+        * `SELECTED` - Selected
+        * `REJECTED` - Rejected
+    AssessmentQuestion:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        question_text:
+          type: string
+        question_type:
+          $ref: '#/components/schemas/QuestionTypeEnum'
+        difficulty:
+          type: string
+          maxLength: 20
+        options: {}
+        points:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        order:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+      required:
+      - id
+      - question_text
+      - question_type
+    AssessmentResult:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        application:
+          type: integer
+          readOnly: true
+          nullable: true
+        skill_name:
+          type: string
+          readOnly: true
+        total_questions:
+          type: integer
+          readOnly: true
+        correct_answers:
+          type: integer
+          readOnly: true
+        score:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          readOnly: true
+        proficiency_level:
+          type: string
+          readOnly: true
+        duration_minutes:
+          type: integer
+          readOnly: true
+          nullable: true
+        started_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        expires_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/Status3a7Enum'
+          readOnly: true
+        completed_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - application
+      - completed_at
+      - correct_answers
+      - duration_minutes
+      - expires_at
+      - id
+      - proficiency_level
+      - score
+      - skill_name
+      - started_at
+      - status
+      - total_questions
+    AuditLog:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        user:
+          type: integer
+          readOnly: true
+          nullable: true
+        username:
+          type: string
+          readOnly: true
+          nullable: true
+        action:
+          allOf:
+          - $ref: '#/components/schemas/ActionEnum'
+          readOnly: true
+        description:
+          type: string
+          readOnly: true
+        model_name:
+          type: string
+          readOnly: true
+        object_id:
+          type: string
+          readOnly: true
+        ip_address:
+          type: string
+          readOnly: true
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - action
+      - created_at
+      - description
+      - id
+      - ip_address
+      - model_name
+      - object_id
+      - user
+      - username
+    CandidateProfile:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        full_name:
+          type: string
+          maxLength: 150
+        phone:
+          type: string
+          maxLength: 20
+        location:
+          type: string
+          maxLength: 150
+        professional_title:
+          type: string
+          maxLength: 150
+        bio:
+          type: string
+        linkedin_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        portfolio_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        user:
+          type: integer
+          readOnly: true
+      required:
+      - created_at
+      - full_name
+      - id
+      - updated_at
+      - user
+    CandidateProfileRequest:
+      type: object
+      properties:
+        full_name:
+          type: string
+          minLength: 1
+          maxLength: 150
+        phone:
+          type: string
+          maxLength: 20
+        location:
+          type: string
+          maxLength: 150
+        professional_title:
+          type: string
+          maxLength: 150
+        bio:
+          type: string
+        linkedin_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        portfolio_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+      required:
+      - full_name
+    CandidateSkill:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        skill_name:
+          type: string
+          maxLength: 100
+        proficiency:
+          type: string
+          maxLength: 50
+        years_of_experience:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,1})?$
+          nullable: true
+        candidate:
+          type: integer
+          readOnly: true
+      required:
+      - candidate
+      - id
+      - skill_name
+    CandidateSkillRequest:
+      type: object
+      properties:
+        skill_name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        proficiency:
+          type: string
+          maxLength: 50
+        years_of_experience:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,1})?$
+          nullable: true
+      required:
+      - skill_name
+    CreateSkillAssessmentRequest:
+      type: object
+      properties:
+        application_id:
+          type: integer
+          minimum: 1
+        skill_name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        difficulty:
+          allOf:
+          - $ref: '#/components/schemas/DifficultyEnum'
+          default: BEGINNER
+        question_count:
+          type: integer
+          maximum: 20
+          minimum: 1
+          default: 5
+      required:
+      - application_id
+      - skill_name
+    DifficultyEnum:
+      enum:
+      - BEGINNER
+      - INTERMEDIATE
+      - ADVANCED
+      type: string
+      description: |-
+        * `BEGINNER` - BEGINNER
+        * `INTERMEDIATE` - INTERMEDIATE
+        * `ADVANCED` - ADVANCED
+    Education:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        institution:
+          type: string
+          maxLength: 200
+        degree:
+          type: string
+          maxLength: 150
+        field_of_study:
+          type: string
+          maxLength: 150
+        start_date:
+          type: string
+          format: date
+          nullable: true
+        end_date:
+          type: string
+          format: date
+          nullable: true
+        is_current:
+          type: boolean
+        candidate:
+          type: integer
+          readOnly: true
+      required:
+      - candidate
+      - degree
+      - id
+      - institution
+    EducationRequest:
+      type: object
+      properties:
+        institution:
+          type: string
+          minLength: 1
+          maxLength: 200
+        degree:
+          type: string
+          minLength: 1
+          maxLength: 150
+        field_of_study:
+          type: string
+          maxLength: 150
+        start_date:
+          type: string
+          format: date
+          nullable: true
+        end_date:
+          type: string
+          format: date
+          nullable: true
+        is_current:
+          type: boolean
+      required:
+      - degree
+      - institution
+    Experience:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        company:
+          type: string
+          maxLength: 200
+        job_title:
+          type: string
+          maxLength: 150
+        employment_type:
+          type: string
+          maxLength: 50
+        description:
+          type: string
+        start_date:
+          type: string
+          format: date
+          nullable: true
+        end_date:
+          type: string
+          format: date
+          nullable: true
+        is_current:
+          type: boolean
+        candidate:
+          type: integer
+          readOnly: true
+      required:
+      - candidate
+      - company
+      - id
+      - job_title
+    ExperienceLevelEnum:
+      enum:
+      - ENTRY
+      - JUNIOR
+      - MID
+      - SENIOR
+      - LEAD
+      type: string
+      description: |-
+        * `ENTRY` - Entry Level
+        * `JUNIOR` - Junior
+        * `MID` - Mid Level
+        * `SENIOR` - Senior
+        * `LEAD` - Lead
+    ExperienceRequest:
+      type: object
+      properties:
+        company:
+          type: string
+          minLength: 1
+          maxLength: 200
+        job_title:
+          type: string
+          minLength: 1
+          maxLength: 150
+        employment_type:
+          type: string
+          maxLength: 50
+        description:
+          type: string
+        start_date:
+          type: string
+          format: date
+          nullable: true
+        end_date:
+          type: string
+          format: date
+          nullable: true
+        is_current:
+          type: boolean
+      required:
+      - company
+      - job_title
+    Job:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        title:
+          type: string
+          maxLength: 200
+        company_name:
+          type: string
+          maxLength: 200
+        location:
+          type: string
+          maxLength: 200
+        description:
+          type: string
+        responsibilities:
+          type: string
+        requirements:
+          type: string
+        qualifications:
+          type: string
+        job_type:
+          $ref: '#/components/schemas/JobTypeEnum'
+        experience_level:
+          $ref: '#/components/schemas/ExperienceLevelEnum'
+        required_skills: {}
+        optional_skills: {}
+        salary_min:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          nullable: true
+        salary_max:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          nullable: true
+        application_deadline:
+          type: string
+          format: date
+          nullable: true
+        status:
+          $ref: '#/components/schemas/JobStatusEnum'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        recruiter:
+          type: integer
+          readOnly: true
+      required:
+      - company_name
+      - created_at
+      - description
+      - id
+      - recruiter
+      - requirements
+      - title
+      - updated_at
+    JobApplication:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        candidate:
+          type: integer
+          readOnly: true
+        candidate_name:
+          type: string
+          readOnly: true
+        job:
+          type: integer
+          readOnly: true
+        job_title:
+          type: string
+          readOnly: true
+        company_name:
+          type: string
+          readOnly: true
+        resume:
+          type: integer
+          readOnly: true
+        resume_filename:
+          type: string
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/JobApplicationStatusEnum'
+          readOnly: true
+        cover_letter:
+          type: string
+          readOnly: true
+        applied_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - applied_at
+      - candidate
+      - candidate_name
+      - company_name
+      - cover_letter
+      - id
+      - job
+      - job_title
+      - resume
+      - resume_filename
+      - status
+      - updated_at
+    JobApplicationCreateRequest:
+      type: object
+      properties:
+        job:
+          type: integer
+        resume:
+          type: integer
+        cover_letter:
+          type: string
+      required:
+      - job
+      - resume
+    JobApplicationStatusEnum:
+      enum:
+      - APPLIED
+      - UNDER_REVIEW
+      - SHORTLISTED
+      - INTERVIEW
+      - SELECTED
+      - REJECTED
+      - WITHDRAWN
+      type: string
+      description: |-
+        * `APPLIED` - Applied
+        * `UNDER_REVIEW` - Under Review
+        * `SHORTLISTED` - Shortlisted
+        * `INTERVIEW` - Interview
+        * `SELECTED` - Selected
+        * `REJECTED` - Rejected
+        * `WITHDRAWN` - Withdrawn
+    JobMatch:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        resume:
+          type: integer
+          readOnly: true
+        resume_filename:
+          type: string
+          readOnly: true
+        job:
+          type: integer
+          readOnly: true
+        job_title:
+          type: string
+          readOnly: true
+        company_name:
+          type: string
+          readOnly: true
+        overall_score:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          readOnly: true
+        skills_score:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          readOnly: true
+          nullable: true
+        experience_score:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          readOnly: true
+          nullable: true
+        education_score:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          readOnly: true
+          nullable: true
+        matched_skills:
+          readOnly: true
+        missing_skills:
+          readOnly: true
+        explanation:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - company_name
+      - created_at
+      - education_score
+      - experience_score
+      - explanation
+      - id
+      - job
+      - job_title
+      - matched_skills
+      - missing_skills
+      - overall_score
+      - resume
+      - resume_filename
+      - skills_score
+    JobMatchRequestRequest:
+      type: object
+      properties:
+        job_id:
+          type: integer
+          minimum: 1
+          description: ID of the published job to match against.
+      required:
+      - job_id
+    JobRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        company_name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        location:
+          type: string
+          maxLength: 200
+        description:
+          type: string
+          minLength: 1
+        responsibilities:
+          type: string
+        requirements:
+          type: string
+          minLength: 1
+        qualifications:
+          type: string
+        job_type:
+          $ref: '#/components/schemas/JobTypeEnum'
+        experience_level:
+          $ref: '#/components/schemas/ExperienceLevelEnum'
+        required_skills: {}
+        optional_skills: {}
+        salary_min:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          nullable: true
+        salary_max:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          nullable: true
+        application_deadline:
+          type: string
+          format: date
+          nullable: true
+        status:
+          $ref: '#/components/schemas/JobStatusEnum'
+      required:
+      - company_name
+      - description
+      - requirements
+      - title
+    JobStatusEnum:
+      enum:
+      - DRAFT
+      - PUBLISHED
+      - CLOSED
+      type: string
+      description: |-
+        * `DRAFT` - Draft
+        * `PUBLISHED` - Published
+        * `CLOSED` - Closed
+    JobTypeEnum:
+      enum:
+      - FULL_TIME
+      - PART_TIME
+      - INTERNSHIP
+      - CONTRACT
+      type: string
+      description: |-
+        * `FULL_TIME` - Full Time
+        * `PART_TIME` - Part Time
+        * `INTERNSHIP` - Internship
+        * `CONTRACT` - Contract
+    LoginRequestRequest:
+      type: object
+      properties:
+        username:
+          type: string
+          minLength: 1
+        password:
+          type: string
+          minLength: 1
+      required:
+      - password
+      - username
+    LoginResponse:
+      type: object
+      properties:
+        message:
+          type: string
+        token:
+          type: string
+        user:
+          $ref: '#/components/schemas/UserProfile'
+      required:
+      - message
+      - token
+      - user
+    LogoutResponse:
+      type: object
+      properties:
+        message:
+          type: string
+      required:
+      - message
+    MarkAllReadResponse:
+      type: object
+      properties:
+        message:
+          type: string
+        updated_count:
+          type: integer
+      required:
+      - message
+      - updated_count
+    Notification:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        title:
+          type: string
+          readOnly: true
+        message:
+          type: string
+          readOnly: true
+        notification_type:
+          allOf:
+          - $ref: '#/components/schemas/NotificationTypeEnum'
+          readOnly: true
+        is_read:
+          type: boolean
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - is_read
+      - message
+      - notification_type
+      - title
+    NotificationTypeEnum:
+      enum:
+      - APPLICATION_UPDATE
+      - NEW_APPLICATION
+      - JOB_UPDATE
+      - SYSTEM
+      type: string
+      description: |-
+        * `APPLICATION_UPDATE` - Application Update
+        * `NEW_APPLICATION` - New Application
+        * `JOB_UPDATE` - Job Update
+        * `SYSTEM` - System Notification
+    PatchedApplicationStatusUpdateRequest:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/ApplicationStatusUpdateStatusEnum'
+    PatchedCandidateProfileRequest:
+      type: object
+      properties:
+        full_name:
+          type: string
+          minLength: 1
+          maxLength: 150
+        phone:
+          type: string
+          maxLength: 20
+        location:
+          type: string
+          maxLength: 150
+        professional_title:
+          type: string
+          maxLength: 150
+        bio:
+          type: string
+        linkedin_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        portfolio_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+    PatchedJobRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        company_name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        location:
+          type: string
+          maxLength: 200
+        description:
+          type: string
+          minLength: 1
+        responsibilities:
+          type: string
+        requirements:
+          type: string
+          minLength: 1
+        qualifications:
+          type: string
+        job_type:
+          $ref: '#/components/schemas/JobTypeEnum'
+        experience_level:
+          $ref: '#/components/schemas/ExperienceLevelEnum'
+        required_skills: {}
+        optional_skills: {}
+        salary_min:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          nullable: true
+        salary_max:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          nullable: true
+        application_deadline:
+          type: string
+          format: date
+          nullable: true
+        status:
+          $ref: '#/components/schemas/JobStatusEnum'
+    PatchedRecruiterProfileRequest:
+      type: object
+      properties:
+        company_name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        job_title:
+          type: string
+          maxLength: 150
+        company_website:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        company_description:
+          type: string
+        company_location:
+          type: string
+          maxLength: 200
+        phone:
+          type: string
+          maxLength: 20
+    PatchedUserProfileRequest:
+      type: object
+      properties:
+        username:
+          type: string
+          minLength: 1
+          description: Required. 150 characters or fewer. Letters, digits and @/./+/-/_
+            only.
+          pattern: ^[\w.@+-]+$
+          maxLength: 150
+        email:
+          type: string
+          format: email
+          minLength: 1
+          maxLength: 254
+        first_name:
+          type: string
+          maxLength: 150
+        last_name:
+          type: string
+          maxLength: 150
+    QuestionTypeEnum:
+      enum:
+      - MCQ
+      - CODING
+      - TEXT
+      type: string
+      description: |-
+        * `MCQ` - Multiple Choice
+        * `CODING` - Coding
+        * `TEXT` - Written Answer
+    RecipientRoleEnum:
+      enum:
+      - ALL
+      - ADMIN
+      - CANDIDATE
+      - RECRUITER
+      type: string
+      description: |-
+        * `ALL` - ALL
+        * `ADMIN` - ADMIN
+        * `CANDIDATE` - CANDIDATE
+        * `RECRUITER` - RECRUITER
+    RecruiterProfile:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        company_name:
+          type: string
+          maxLength: 200
+        job_title:
+          type: string
+          maxLength: 150
+        company_website:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        company_description:
+          type: string
+        company_location:
+          type: string
+          maxLength: 200
+        phone:
+          type: string
+          maxLength: 20
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        user:
+          type: integer
+          readOnly: true
+      required:
+      - company_name
+      - created_at
+      - id
+      - updated_at
+      - user
+    RecruiterProfileRequest:
+      type: object
+      properties:
+        company_name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        job_title:
+          type: string
+          maxLength: 150
+        company_website:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        company_description:
+          type: string
+        company_location:
+          type: string
+          maxLength: 200
+        phone:
+          type: string
+          maxLength: 20
+      required:
+      - company_name
+    Resume:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        title:
+          type: string
+          maxLength: 200
+        file:
+          type: string
+          format: uri
+        original_filename:
+          type: string
+          readOnly: true
+        file_type:
+          type: string
+          readOnly: true
+        file_size:
+          type: integer
+          readOnly: true
+        version:
+          type: integer
+          readOnly: true
+        is_active:
+          type: boolean
+        status:
+          $ref: '#/components/schemas/ResumeStatusEnum'
+        uploaded_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        candidate:
+          type: integer
+          readOnly: true
+      required:
+      - candidate
+      - file
+      - file_size
+      - file_type
+      - id
+      - original_filename
+      - updated_at
+      - uploaded_at
+      - version
+    ResumeAnalysis:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        extracted_text:
+          type: string
+          readOnly: true
+        extracted_skills:
+          readOnly: true
+        extracted_education:
+          readOnly: true
+        extracted_experience:
+          readOnly: true
+        extracted_entities:
+          readOnly: true
+        quality_score:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,2})?$
+          readOnly: true
+          nullable: true
+        improvement_suggestions:
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/ResumeAnalysisStatusEnum'
+          readOnly: true
+        error_message:
+          type: string
+          readOnly: true
+        analyzed_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        resume:
+          type: integer
+      required:
+      - analyzed_at
+      - created_at
+      - error_message
+      - extracted_education
+      - extracted_entities
+      - extracted_experience
+      - extracted_skills
+      - extracted_text
+      - id
+      - improvement_suggestions
+      - quality_score
+      - resume
+      - status
+      - updated_at
+    ResumeAnalysisRequest:
+      type: object
+      properties:
+        resume:
+          type: integer
+      required:
+      - resume
+    ResumeAnalysisStatusEnum:
+      enum:
+      - PENDING
+      - PROCESSING
+      - COMPLETED
+      - FAILED
+      type: string
+      description: |-
+        * `PENDING` - Pending
+        * `PROCESSING` - Processing
+        * `COMPLETED` - Completed
+        * `FAILED` - Failed
+    ResumeRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          maxLength: 200
+        file:
+          type: string
+          format: binary
+        is_active:
+          type: boolean
+        status:
+          $ref: '#/components/schemas/ResumeStatusEnum'
+      required:
+      - file
+    ResumeStatusEnum:
+      enum:
+      - UPLOADED
+      - PROCESSING
+      - PROCESSED
+      - FAILED
+      type: string
+      description: |-
+        * `UPLOADED` - Uploaded
+        * `PROCESSING` - Processing
+        * `PROCESSED` - Processed
+        * `FAILED` - Failed
+    RoleEnum:
+      enum:
+      - ADMIN
+      - CANDIDATE
+      - RECRUITER
+      type: string
+      description: |-
+        * `ADMIN` - Admin
+        * `CANDIDATE` - Candidate
+        * `RECRUITER` - Recruiter
+    SkillAssessment:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        application:
+          type: integer
+          readOnly: true
+          nullable: true
+        candidate:
+          type: integer
+          readOnly: true
+        assigned_by:
+          type: integer
+          readOnly: true
+          nullable: true
+        skill_name:
+          type: string
+          readOnly: true
+        total_questions:
+          type: integer
+          readOnly: true
+        duration_minutes:
+          type: integer
+          readOnly: true
+          nullable: true
+        started_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        expires_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/Status3a7Enum'
+          readOnly: true
+        questions:
+          type: array
+          items:
+            $ref: '#/components/schemas/AssessmentQuestion'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - application
+      - assigned_by
+      - candidate
+      - created_at
+      - duration_minutes
+      - expires_at
+      - id
+      - questions
+      - skill_name
+      - started_at
+      - status
+      - total_questions
+    Status3a7Enum:
+      enum:
+      - PENDING
+      - IN_PROGRESS
+      - COMPLETED
+      - FAILED
+      type: string
+      description: |-
+        * `PENDING` - Pending
+        * `IN_PROGRESS` - In Progress
+        * `COMPLETED` - Completed
+        * `FAILED` - Failed
+    SubmitAssessmentAnswerRequest:
+      type: object
+      properties:
+        question_id:
+          type: integer
+          minimum: 1
+        answer_text:
+          type: string
+          minLength: 1
+      required:
+      - answer_text
+      - question_id
+    UserProfile:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        username:
+          type: string
+          description: Required. 150 characters or fewer. Letters, digits and @/./+/-/_
+            only.
+          pattern: ^[\w.@+-]+$
+          maxLength: 150
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        first_name:
+          type: string
+          maxLength: 150
+        last_name:
+          type: string
+          maxLength: 150
+        role:
+          allOf:
+          - $ref: '#/components/schemas/RoleEnum'
+          readOnly: true
+      required:
+      - email
+      - id
+      - role
+      - username
+    UserProfileRequest:
+      type: object
+      properties:
+        username:
+          type: string
+          minLength: 1
+          description: Required. 150 characters or fewer. Letters, digits and @/./+/-/_
+            only.
+          pattern: ^[\w.@+-]+$
+          maxLength: 150
+        email:
+          type: string
+          format: email
+          minLength: 1
+          maxLength: 254
+        first_name:
+          type: string
+          maxLength: 150
+        last_name:
+          type: string
+          maxLength: 150
+      required:
+      - email
+      - username
+    UserRegistration:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        username:
+          type: string
+          description: Required. 150 characters or fewer. Letters, digits and @/./+/-/_
+            only.
+          pattern: ^[\w.@+-]+$
+          maxLength: 150
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        role:
+          $ref: '#/components/schemas/RoleEnum'
+      required:
+      - email
+      - id
+      - username
+    UserRegistrationRequest:
+      type: object
+      properties:
+        username:
+          type: string
+          minLength: 1
+          description: Required. 150 characters or fewer. Letters, digits and @/./+/-/_
+            only.
+          pattern: ^[\w.@+-]+$
+          maxLength: 150
+        email:
+          type: string
+          format: email
+          minLength: 1
+          maxLength: 254
+        password:
+          type: string
+          writeOnly: true
+          minLength: 8
+        password_confirm:
+          type: string
+          writeOnly: true
+          minLength: 1
+        role:
+          $ref: '#/components/schemas/RoleEnum'
+      required:
+      - email
+      - password
+      - password_confirm
+      - username
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid
+    tokenAuth:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: Token-based authentication with required prefix "Token"

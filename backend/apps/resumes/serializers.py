@@ -1,4 +1,4 @@
-from rest_framework import serializers # type: ignore
+from rest_framework import serializers  # type: ignore
 
 from .models import Resume
 
@@ -35,6 +35,7 @@ class ResumeSerializer(serializers.ModelSerializer):
             "file_type",
             "file_size",
             "version",
+            "is_active",
             "status",
             "uploaded_at",
             "updated_at",

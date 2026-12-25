@@ -9,6 +9,7 @@ from django.core.exceptions import ImproperlyConfigured  # type: ignore
 from django.db import transaction  # type: ignore
 
 from google import genai
+from google.genai import types # type: ignore
 from google.genai.errors import APIError  # type: ignore
 
 from apps.skill_assessments.models import (
@@ -34,6 +35,18 @@ FALLBACK_STATUS_CODES = {
     504
 }
 
+NETWORK_ERROR_NAMES = {
+    "TimeoutException",
+    "ConnectError",
+    "NetworkError",
+    "ReadTimeout",
+    "ConnectTimeout",
+    "WriteTimeout",
+    "PoolTimeout"
+}
+
+GEMINI_TIMEOUT_MS = 10000
+
 
 class GeminiServiceUnavailable(Exception):
     """Raised when all configured Gemini models fail."""
@@ -49,7 +62,7 @@ def calculate_assessment_duration(difficulty, question_count):
 
 
 def get_gemini_models():
-    """Return configured models in priority order."""
+    """Return configured Gemini models in priority order."""
 
     primary = os.getenv(
         "GEMINI_MODEL",
@@ -87,6 +100,15 @@ def get_api_error_status(exc):
         return int(status)
     except (TypeError, ValueError):
         return None
+
+
+def is_transient_network_error(exc):
+    """Identify temporary network errors without importing httpx."""
+
+    return (
+        type(exc).__name__ in NETWORK_ERROR_NAMES
+        and type(exc).__module__.startswith("httpx")
+    )
 
 
 def generate_gemini_response(
@@ -214,7 +236,7 @@ def generate_skill_questions(
     difficulty="BEGINNER",
     question_count=5
 ):
-    """Generate questions with automatic Gemini model failover."""
+    """Generate questions with fast Gemini model failover."""
 
     if not isinstance(skill_name, str):
         raise ValueError("Skill name must be text.")
@@ -254,7 +276,16 @@ def generate_skill_questions(
             "GEMINI_API_KEY is missing from the environment."
         )
 
-    client = genai.Client(api_key=api_key)
+   
+    client = genai.Client(
+        api_key=api_key,
+        http_options=types.HttpOptions(
+            timeout=GEMINI_TIMEOUT_MS,
+            retry_options=types.HttpRetryOptions(
+                attempts=1
+            )
+        )
+    )
 
     models = get_gemini_models()
 
@@ -363,6 +394,13 @@ def generate_skill_questions(
             last_error = exc
 
         except (json.JSONDecodeError, ValueError) as exc:
+
+            last_error = exc
+
+        except Exception as exc:
+
+            if not is_transient_network_error(exc):
+                raise
 
             last_error = exc
 

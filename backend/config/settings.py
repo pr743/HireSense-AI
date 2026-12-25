@@ -29,7 +29,6 @@ def env_list(name, default=""):
     ]
 
 
-
 SECRET_KEY = os.getenv("SECRET_KEY")
 
 if not SECRET_KEY:
@@ -48,8 +47,6 @@ if not DEBUG and not ALLOWED_HOSTS:
     raise ImproperlyConfigured(
         "DJANGO_ALLOWED_HOSTS must be configured in production."
     )
-
-
 
 
 INSTALLED_APPS = [
@@ -82,7 +79,6 @@ INSTALLED_APPS = [
 AUTH_USER_MODEL = "accounts.User"
 
 
-
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
@@ -97,10 +93,8 @@ MIDDLEWARE = [
 ]
 
 
-
 ROOT_URLCONF = "config.urls"
 WSGI_APPLICATION = "config.wsgi.application"
-
 
 
 TEMPLATES = [
@@ -117,8 +111,6 @@ TEMPLATES = [
         },
     },
 ]
-
-
 
 
 DATABASES = {
@@ -140,7 +132,6 @@ DATABASES = {
         },
     }
 }
-
 
 
 AUTH_PASSWORD_VALIDATORS = [
@@ -171,15 +162,11 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 
-
-
 LANGUAGE_CODE = "en-us"
 TIME_ZONE = "Asia/Kolkata"
 
 USE_I18N = True
 USE_TZ = True
-
-
 
 
 STATIC_URL = "/static/"
@@ -200,11 +187,7 @@ MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
 
-
-
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
-
-
 
 
 EMAIL_BACKEND = os.getenv(
@@ -218,8 +201,7 @@ DEFAULT_FROM_EMAIL = os.getenv(
 )
 
 
-
-
+# Django REST Framework authentication
 REST_FRAMEWORK = {
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
 
@@ -228,7 +210,7 @@ REST_FRAMEWORK = {
     ],
 
     "DEFAULT_AUTHENTICATION_CLASSES": [
-        "apps.accounts.authentication.CookieTokenAuthentication",
+        "rest_framework.authentication.SessionAuthentication",
     ],
 
     "DEFAULT_PERMISSION_CLASSES": [
@@ -237,8 +219,7 @@ REST_FRAMEWORK = {
 }
 
 
-
-
+# Cross-origin frontend communication
 CORS_ALLOWED_ORIGINS = env_list(
     "CORS_ALLOWED_ORIGINS",
     "http://localhost:3000,http://127.0.0.1:3000",
@@ -252,18 +233,22 @@ CSRF_TRUSTED_ORIGINS = env_list(
 )
 
 CSRF_COOKIE_SAMESITE = "Lax" if DEBUG else "None"
+SESSION_COOKIE_SAMESITE = "Lax" if DEBUG else "None"
+
+# Seven-day individual browser sessions
+SESSION_COOKIE_AGE = 60 * 60 * 24 * 7
+SESSION_SAVE_EVERY_REQUEST = True
 
 
-
-
+# HTTPS and cookie security
 SECURE_SSL_REDIRECT = env_bool(
     "SECURE_SSL_REDIRECT",
     not DEBUG,
 )
 
 SESSION_COOKIE_SECURE = not DEBUG
-
 CSRF_COOKIE_SECURE = not DEBUG
+SESSION_COOKIE_HTTPONLY = True
 
 SECURE_CONTENT_TYPE_NOSNIFF = True
 
@@ -294,8 +279,6 @@ if not DEBUG:
     )
 
 
-
-
 SPECTACULAR_SETTINGS = {
     "TITLE": "HireSense AI API",
     "DESCRIPTION": (
@@ -304,8 +287,6 @@ SPECTACULAR_SETTINGS = {
     "VERSION": "1.0.0",
     "COMPONENT_SPLIT_REQUEST": True,
 }
-
-
 
 
 LOGGING = {

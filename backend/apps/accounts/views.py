@@ -1,6 +1,10 @@
 
-from django.conf import settings # type: ignore
-from django.contrib.auth import authenticate, get_user_model # type: ignore
+from django.contrib.auth import ( # type: ignore
+    authenticate,
+    get_user_model,
+    login,
+    logout,
+)
 from django.db import transaction # type: ignore
 from django.db.models import Q # type: ignore
 from django.middleware.csrf import get_token # type: ignore
@@ -14,7 +18,6 @@ from rest_framework import generics, status, serializers # type: ignore
 from rest_framework.response import Response # type: ignore
 from rest_framework.views import APIView # type: ignore
 from rest_framework.permissions import AllowAny, IsAuthenticated # type: ignore
-from rest_framework.authtoken.models import Token # type: ignore
 from rest_framework.exceptions import PermissionDenied # type: ignore
 
 from drf_spectacular.utils import extend_schema, inline_serializer # type: ignore
@@ -27,10 +30,6 @@ from .serializers import (
 )
 
 User = get_user_model()
-
-AUTH_COOKIE_NAME = "access_token"
-AUTH_COOKIE_SAMESITE = "Lax" if settings.DEBUG else "None"
-AUTH_COOKIE_MAX_AGE = 60 * 60 * 24 * 7
 
 
 class AdminOnlyView(APIView):
@@ -117,7 +116,14 @@ class LoginView(APIView):
                 status=status.HTTP_403_FORBIDDEN,
             )
 
-        token, _ = Token.objects.get_or_create(user=user)
+        
+        login(
+            request,
+            user,
+            backend="django.contrib.auth.backends.ModelBackend",
+        )
+
+        request.session.set_expiry(60 * 60 * 24 * 7)
 
         response = Response(
             {
@@ -125,16 +131,6 @@ class LoginView(APIView):
                 "user": UserProfileSerializer(user).data,
             },
             status=status.HTTP_200_OK,
-        )
-
-        response.set_cookie(
-            key=AUTH_COOKIE_NAME,
-            value=token.key,
-            max_age=AUTH_COOKIE_MAX_AGE,
-            httponly=True,
-            secure=not settings.DEBUG,
-            samesite=AUTH_COOKIE_SAMESITE,
-            path="/",
         )
 
         return response
@@ -155,20 +151,13 @@ class LogoutView(APIView):
         },
     )
     def post(self, request):
-        Token.objects.filter(user=request.user).delete()
+        
+        logout(request)
 
-        response = Response(
+        return Response(
             {"message": "Logout successful."},
             status=status.HTTP_200_OK,
         )
-
-        response.delete_cookie(
-            key=AUTH_COOKIE_NAME,
-            path="/",
-            samesite=AUTH_COOKIE_SAMESITE,
-        )
-
-        return response
 
 
 class UserProfileView(generics.RetrieveUpdateAPIView):
@@ -317,9 +306,6 @@ class AdminUserStatusView(AdminOnlyView):
 
             user.is_active = is_active
             user.save(update_fields=["is_active"])
-
-            if not is_active:
-                Token.objects.filter(user=user).delete()
 
         return Response(
             {
